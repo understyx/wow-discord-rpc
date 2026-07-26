@@ -6,10 +6,6 @@
         "library_path": "libvklayer_wow_rpc.so",
         "api_version": "1.3.0",
         "implementation_version": "1",
-        "description": "WoW Discord RPC Vulkan Layer",
-        "functions": {
-            "vkGetInstanceProcAddr": "vkGetInstanceProcAddr",
-            "vkGetDeviceProcAddr": "vkGetDeviceProcAddr"
-        }
+        "description": "WoW Discord RPC Vulkan Layer"
     }
 }
