@@ -1,71 +1,41 @@
-# World of Warcraft Discord Rich Presence (Vulkan Layer Edition)
+# Discord Rich Presence for World of Warcraft
+This particular repository was made for Mists of Pandaria(5.4.8), but it probably will work with other versions. If you are going to run it on other version, you will need to get a new list of zones with their IDs(`script/zones.txt`), because every version has its own list of IDs, however current one will most likely work fine too. If you use this on version <5.0.4 (especially 3.3.5), checkout [wotlk branch](https://github.com/AipNooBest/wow-discord-rpc/tree/wotlk).
+I tried to make the installation as easy as possible, so I hope you won't face any problems.
 
-This project provides Discord Rich Presence for World of Warcraft (specifically optimized for the WotLK 3.3.5a client) by utilizing a Vulkan layer that hooks into the game and reads its memory directly.
+## Preview
+![image](https://user-images.githubusercontent.com/47401054/114401229-6455f580-9bab-11eb-907f-b09db92b7e18.png) - if you're playing solo and don't have max lvl
 
-By moving away from screen pixel-grabbing addons, this Vulkan layer edition offers:
-- **Direct Memory Access**: Reads zone, player level, health, target, party, and quest state directly from the client.
-- **Window/Screen Agnostic**: Works perfectly in any display mode (windowed, borderless windowed, or full-screen).
-- **Extremely Efficient**: Zero overhead from screen grabbing or Python pixel processing.
-- **Modular and Customizeable**: Simple JSON configuration (`discord_presence.json`) to adjust templates and display parameters.
+![image](https://user-images.githubusercontent.com/47401054/114401587-bbf46100-9bab-11eb-84f3-f2bc64377157.png) - if you're playing solo and have max lvl
 
-## Building
+![image](https://user-images.githubusercontent.com/47401054/114400413-9b77d700-9baa-11eb-9056-0581a6d12d6e.png) - if you're playing in group, the ilvl/xp will be overlapped
 
-### Prerequisites
-- CMake 3.10+
-- Vulkan SDK
-- C++17 compatible compiler
-- Linux (layer compilation is Linux-specific)
+![image](https://user-images.githubusercontent.com/47401054/114402153-3a510300-9bac-11eb-877f-deb94e434e13.png) - and of course dungeons and raids are supported
 
-### Build Steps
-```bash
-cd script
-mkdir build
-cd build
-cmake ..
-make -j$(nproc)
-```
-This compiles and produces `libvklayer_understyx_wotlk.so` under `script/build/` which is the Vulkan layer shared library.
+## Requirements
+- Python 3 for Windows, the [web-based installer](https://www.python.org/downloads/windows/) is OK. When it's finished installing, you will be asked if you want Python to be added to your $PATH, you have to say yes.
+## Setup
+Create a folder with the name `IPC` in the `Interface/AddOns/`. Then [download](https://github.com/AipNooBest/wow-discord-rpc/archive/refs/heads/main.zip) the repository and extract files from `wow-discord-rpc-main` folder into the newly created directory. Then launch the `Installer.bat`. It will install everything is required, create `WoW.bat` and delete itself. From now on you'll need to run the game from this .bat file. You can create a shortcut on your desktop and set an icon. **You can't move `WoW.bat` anywhere else, it has to be launched from `AddOns/IPC/` directory.**
 
-## Configuration
-You can customize the text, images, and update interval of your Discord Rich Presence via `discord_presence.json`. If it does not exist, a default config file will be generated automatically in your working directory.
+**Note:** you have to play the game in borderless or windowed mode, full-screen is **not supported**!
 
-Example configuration:
-```json
-{
-    "client_id": "1123581321345589144",
-    "details": "{playerName} - Lvl {playerLevel}",
-    "state": "{zoneText} ({subZoneText})",
-    "large_image": "wotlk_logo",
-    "large_text": "WoTLK GUI Vulkan Layer",
-    "small_image": "horde",
-    "small_text": "HP: {playerHealth}/{playerMaxHealth}",
-    "update_interval_seconds": 5
-}
-```
+Now you can launch the game through the .bat file and check if it works. It should look like this.
 
-### Supported Placeholders
-- `{playerName}`: Current character name
-- `{realmName}`: Connected realm name
-- `{zoneText}`: Current zone name
-- `{subZoneText}`: Current subzone name
-- `{continentName}`: Current continent name
-- `{playerHealth}`: Current player health
-- `{playerMaxHealth}`: Max player health
-- `{playerLevel}`: Current player level
-- `{playerPower}`: Current player power (Mana/Rage/Energy)
-- `{playerMaxPower}`: Max player power
-- `{activeQuestsCount}`: Number of active quests in quest log
-- `{numPartyMembers}`: Current number of party members
+![image](https://user-images.githubusercontent.com/47401054/113831744-9d97fb00-9790-11eb-862e-8909c7cb6a53.png)
 
-## Running
+It is? Perfect! Now log into the world and check if you see some colorful array in the top left corner.
 
-Launch the game with the compiled Vulkan layer enabled.
+![image](https://user-images.githubusercontent.com/47401054/113832547-6249fc00-9791-11eb-8360-38b2f2568029.png)
 
-```bash
-export VK_LAYER_PATH=/path/to/wow-discord-rpc/script/build
-export VK_INSTANCE_LAYERS=VK_LAYER_understyx_WOTLK
-wine WoW.exe
-```
+If you see them, then AddOn is working properly. That means that you already should see the rich presence in your profile.
+
+![image](https://user-images.githubusercontent.com/47401054/113833771-bacdc900-9792-11eb-8e19-672df784adb2.png)
+
+That's it! Now you have a pleasant and informative Rich Presence in your Discord profile. It will update automatically as long as the script is kept running.
+
+If you want to translate it to your language, you can edit `local.lua` file and the line 11 at the `WoWPresence.py`. Zones' name will be localised automatically based on your game's locale.
+
+**Note:** If after entering the world you still see the message "In Main Menu", make sure that `SET gxMultisample` is set to `1` in `WTF/Config.wtf`.
 
 ## LICENSE
-The codebase is in the public domain / licensed under the MIT License where applicable.
+Both the addon and the WoWPresence.py script are in the public domain.
+The rpc.py file is from [this repo](https://github.com/suclearnub/python-discord-rpc) and it's [MIT licenced](https://raw.githubusercontent.com/AipNooBest/wow-discord-rpc/main/script/rpc.py-LICENSE).
